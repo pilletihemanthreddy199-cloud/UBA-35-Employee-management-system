@@ -1,0 +1,122 @@
+import java.util.*;
+// Employee Class
+class Employee {
+    int id;
+    String name;
+    double salary;
+    Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + salary);
+        System.out.println("----------------------");
+    }
+}
+// Main Logic Class
+class EmployeeManager {
+    ArrayList<Employee> list = new ArrayList<>();
+    Scanner sc = new Scanner(System.in);
+    void addEmployee() {
+        System.out.print("Enter ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Salary: ");
+        double salary = sc.nextDouble();
+        list.add(new Employee(id, name, salary));
+        System.out.println("Employee Added Successfully!");
+    }
+    void viewEmployee() {
+        if (list.isEmpty()) {
+            System.out.println("No Employees Found!");
+        } else {
+            for (Employee e : list) {
+                e.display();
+            }
+        }
+    }
+    void searchEmployee() {
+        System.out.print("Enter ID to Search: ");
+        int id = sc.nextInt();
+        for (Employee e : list) {
+            if (e.id == id) {
+                e.display();
+                return;
+            }
+        }
+        System.out.println("Employee Not Found!");
+    }
+    void updateEmployee() {
+        System.out.print("Enter ID to Update: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+        for (Employee e : list) {
+            if (e.id == id) {
+                System.out.print("Enter New Name: ");
+                e.name = sc.nextLine();
+                System.out.print("Enter New Salary: ");
+                e.salary = sc.nextDouble();
+                System.out.println("Employee Updated Successfully!");
+                return;
+            }
+        }
+        System.out.println("Employee Not Found!");
+    }
+    void deleteEmployee() {
+        System.out.print("Enter ID to Delete: ");
+        int id = sc.nextInt();
+        for (Employee e : list) {
+            if (e.id == id) {
+                list.remove(e);
+                System.out.println("Employee Deleted Successfully!");
+                return;
+            }
+        }
+        System.out.println("Employee Not Found!");
+    }
+}
+// Main Class
+public class Ems {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        EmployeeManager obj = new EmployeeManager();
+        while (true) {
+            System.out.println("\n===== Employee Management System =====");
+            System.out.println("1. Add Employee");
+            System.out.println("2. View Employee");
+            System.out.println("3. Search Employee");
+            System.out.println("4. Update Employee");
+            System.out.println("5. Delete Employee");
+            System.out.println("6. Exit");
+            System.out.print("Enter Choice: ");
+            int choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    obj.addEmployee();
+                    break;
+                case 2:
+                    obj.viewEmployee();
+                    break;
+                case 3:
+                    obj.searchEmployee();
+                    break;
+                case 4:
+                    obj.updateEmployee();
+                    break;
+                case 5:
+                    obj.deleteEmployee();
+                    break;
+                case 6:
+                    System.out.println("Exiting Program...");
+                    System.exit(0);
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}
